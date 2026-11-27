@@ -17,6 +17,18 @@
             <DataTemplate DataType="{x:Type vm:YouTubeViewModel}">
                 <views:YouTubeView />
             </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:YouTubeMp3ViewModel}">
+                <views:YouTubeMp3View />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:YouTubeThumbnailViewModel}">
+                <views:YouTubeThumbnailView />
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:ImageConverterViewModel}">
+                <views:ImageConverterView />
+            </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

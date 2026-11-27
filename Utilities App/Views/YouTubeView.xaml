@@ -6,33 +6,54 @@
              mc:Ignorable="d">
 
     <UserControl.Resources>
-        <Style x:Key="LinkItemStyle" TargetType="ListBoxItem">
+        <Style x:Key="FeatureTabStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Margin" Value="4,2" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Row"
-                                Background="Transparent"
-                                BorderBrush="Transparent"
-                                BorderThickness="1"
-                                CornerRadius="10"
-                                Padding="12,10"
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}"
                                 SnapsToDevicePixels="True">
-                            <ContentPresenter />
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Row" Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
                             </Trigger>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Row" Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource SurfaceBrush}" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                             </Trigger>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected}" Value="True" />
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter TargetName="Root" Property="Background" Value="#2A3A68" />
+                                <Setter Property="Foreground" Value="{StaticResource AccentHoverBrush}" />
+                            </MultiDataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -43,150 +64,45 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-
-            <Grid>
-                <TextBox x:Name="LinkBox"
-                         Text="{Binding LinkText, UpdateSourceTrigger=PropertyChanged}">
-                    <TextBox.InputBindings>
-                        <KeyBinding Key="Enter" Command="{Binding AddCommand}" />
-                    </TextBox.InputBindings>
-                </TextBox>
-                <TextBlock Text="Paste a YouTube link"
-                           Margin="14,0,12,0"
-                           VerticalAlignment="Center"
-                           Foreground="{StaticResource TextMutedBrush}"
-                           IsHitTestVisible="False">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding LinkText}" Value="" />
-                                        <Condition Binding="{Binding IsKeyboardFocused, ElementName=LinkBox}" Value="False" />
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-            </Grid>
-
-            <Button Grid.Column="2"
-                    Content="Add"
-                    Command="{Binding AddCommand}"
-                    Style="{StaticResource PrimaryButton}"
-                    MinWidth="96" />
-        </Grid>
-
-        <Border Grid.Row="1"
-                Margin="0,16,0,0"
-                MinHeight="240"
+        <Border Grid.Row="0"
+                HorizontalAlignment="Left"
                 Background="{StaticResource SurfaceBrush}"
                 BorderBrush="{StaticResource BorderBrush}"
                 BorderThickness="1"
-                CornerRadius="16"
-                Padding="8">
-            <Grid>
-                <ListBox ItemsSource="{Binding Links}"
-                         SelectedItem="{Binding SelectedLink}"
-                         ItemContainerStyle="{StaticResource LinkItemStyle}"
-                         Background="Transparent"
-                         BorderThickness="0">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Url}"
-                                           TextTrimming="CharacterEllipsis"
-                                           VerticalAlignment="Center"
-                                           Foreground="{StaticResource TextPrimaryBrush}" />
-                                <Border Grid.Column="1"
-                                        Margin="16,0,0,0"
-                                        Padding="8,3"
-                                        CornerRadius="8"
-                                        VerticalAlignment="Center"
-                                        Background="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=bg}">
-                                    <TextBlock Text="{Binding Status}"
-                                               FontSize="12"
-                                               FontWeight="SemiBold"
-                                               Foreground="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=fg}" />
-                                </Border>
-                            </Grid>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                    <ListBox.InputBindings>
-                        <KeyBinding Key="Delete" Command="{Binding RemoveCommand}" />
-                    </ListBox.InputBindings>
-                </ListBox>
-
-                <StackPanel VerticalAlignment="Center"
-                            HorizontalAlignment="Center"
-                            Margin="24"
-                            IsHitTestVisible="False"
-                            Visibility="{Binding HasLinks, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
-                    <TextBlock Text="&#xE189;"
-                               FontFamily="Segoe MDL2 Assets"
-                               FontSize="28"
-                               HorizontalAlignment="Center"
-                               Foreground="{StaticResource TextMutedBrush}" />
-                    <TextBlock Text="No songs yet"
-                               Margin="0,12,0,4"
-                               FontSize="16"
-                               FontWeight="SemiBold"
-                               HorizontalAlignment="Center"
-                               Foreground="{StaticResource TextPrimaryBrush}" />
-                    <TextBlock Text="Paste a YouTube link, then click Add."
-                               HorizontalAlignment="Center"
-                               Foreground="{StaticResource TextMutedBrush}" />
-                </StackPanel>
-            </Grid>
+                CornerRadius="12"
+                Padding="4">
+            <ItemsControl ItemsSource="{Binding Features}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Content="{Binding Title}"
+                                Command="{Binding DataContext.SelectFeatureCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource FeatureTabStyle}"
+                                Margin="2,0" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </Border>
 
-        <Grid Grid.Row="2" Margin="0,16,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="1"
+                   Text="{Binding SelectedDescription}"
+                   Margin="4,12,0,0"
+                   Style="{StaticResource HintText}" />
 
-            <StackPanel VerticalAlignment="Center" Margin="4,0,16,0">
-                <TextBlock Text="{Binding LinkCountText}"
-                           FontSize="13"
-                           FontWeight="SemiBold"
-                           Foreground="{StaticResource TextSecondaryBrush}"
-                           Visibility="{Binding HasLinks, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                <TextBlock Text="{Binding Status}"
-                           Margin="0,2,0,0"
-                           Style="{StaticResource HintText}" />
-            </StackPanel>
-
-            <Button Grid.Column="1"
-                    Content="Remove"
-                    Command="{Binding RemoveCommand}"
-                    MinWidth="110"
-                    Margin="0,0,10,0" />
-
-            <Button Grid.Column="2"
-                    Content="Convert to MP3"
-                    Command="{Binding ConvertCommand}"
-                    Style="{StaticResource PrimaryButton}"
-                    MinWidth="150" />
-        </Grid>
+        <ContentControl Grid.Row="2"
+                        Margin="0,16,0,0"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch"
+                        Content="{Binding SelectedViewModel}" />
     </Grid>
 
 </UserControl>

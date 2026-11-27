@@ -33,7 +33,7 @@ namespace UtilitiesApp.Converters
         {
             string status = value as string ?? "";
             bool foreground = parameter as string == "fg";
-            bool done = status == "Done";
+            bool done = status is "Done" or "Saved";
             bool failed = status.StartsWith("Failed", StringComparison.Ordinal);
             bool active = !done && !failed && status != "Ready" && !string.IsNullOrEmpty(status);
 

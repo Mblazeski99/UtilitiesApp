@@ -11,6 +11,17 @@ namespace UtilitiesApp.Services
             return folderDialog.ShowDialog() == true ? folderDialog.FolderName : null;
         }
 
+        public string[]? SelectFiles(string filter)
+        {
+            var fileDialog = new OpenFileDialog
+            {
+                Filter = filter,
+                Multiselect = true,
+                Title = "Add images"
+            };
+            return fileDialog.ShowDialog() == true ? fileDialog.FileNames : null;
+        }
+
         public void ShowInformation(string message, string title)
         {
             MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Information);

@@ -13,7 +13,12 @@ namespace UtilitiesApp.ViewModels
         private string _currentGlyph = "";
         private object? _currentViewModel;
 
-        public MainViewModel(FileRenamer fileRenamer, IDialogService dialogService, YouTubeDownloader youTubeDownloader)
+        public MainViewModel(
+            FileRenamer fileRenamer,
+            IDialogService dialogService,
+            YouTubeDownloader youTubeDownloader,
+            YouTubeThumbnailDownloader thumbnailDownloader,
+            ImageConverter imageConverter)
         {
             ToggleMenuCommand = new RelayCommand(ToggleMenu);
             NavigateCommand = new RelayCommand(Navigate);
@@ -23,12 +28,18 @@ namespace UtilitiesApp.ViewModels
                 "Number and rename every file in a folder.",
                 "\uE8AC",
                 new RenamerViewModel(fileRenamer, dialogService));
+            var images = new NavigationItem(
+                "Image converter",
+                "Convert images between common formats.",
+                "\uE91B",
+                new ImageConverterViewModel(imageConverter, dialogService));
             var youtube = new NavigationItem(
-                "YouTube to MP3",
-                "Turn YouTube songs into MP3 files.",
-                "\uE189",
-                new YouTubeViewModel(youTubeDownloader, dialogService));
+                "YouTube",
+                "Download audio or thumbnails from a video.",
+                "\uE714",
+                new YouTubeViewModel(youTubeDownloader, thumbnailDownloader, dialogService));
             _navigationItems.Add(renamer);
+            _navigationItems.Add(images);
             _navigationItems.Add(youtube);
             Navigate(renamer);
         }

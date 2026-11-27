@@ -17,7 +17,12 @@ namespace UtilitiesApp
             InitializeComponent();
 
             var dialogService = new DialogService();
-            var viewModel = new MainViewModel(new FileRenamer(), dialogService, new YouTubeDownloader());
+            var viewModel = new MainViewModel(
+                new FileRenamer(),
+                dialogService,
+                new YouTubeDownloader(),
+                new YouTubeThumbnailDownloader(),
+                new ImageConverter());
             viewModel.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.IsMenuExpanded))
