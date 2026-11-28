@@ -35,7 +35,7 @@ namespace UtilitiesApp.ViewModels
                 new ImageConverterViewModel(imageConverter, dialogService));
             var youtube = new NavigationItem(
                 "YouTube",
-                "Download audio or thumbnails from a video.",
+                "Download audio, thumbnails, or sliced clips.",
                 "\uE714",
                 new YouTubeViewModel(youTubeDownloader, thumbnailDownloader, dialogService));
             _navigationItems.Add(renamer);

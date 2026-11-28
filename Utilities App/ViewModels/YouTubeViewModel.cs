@@ -20,11 +20,16 @@ namespace UtilitiesApp.ViewModels
                 "To MP3",
                 "Turn YouTube songs into MP3 files.",
                 new YouTubeMp3ViewModel(downloader, dialogService));
+            var slice = new YouTubeFeature(
+                "Slice",
+                "Preview a video and save chosen sections as MP3 files.",
+                new YouTubeSliceViewModel(downloader, dialogService));
             var thumbnail = new YouTubeFeature(
                 "Thumbnail",
                 "Save the best thumbnail from a YouTube video.",
                 new YouTubeThumbnailViewModel(thumbnailDownloader, dialogService));
             _features.Add(mp3);
+            _features.Add(slice);
             _features.Add(thumbnail);
             SelectFeature(mp3);
         }

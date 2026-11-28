@@ -22,6 +22,10 @@
                 <views:YouTubeMp3View />
             </DataTemplate>
 
+            <DataTemplate DataType="{x:Type vm:YouTubeSliceViewModel}">
+                <views:YouTubeSliceView />
+            </DataTemplate>
+
             <DataTemplate DataType="{x:Type vm:YouTubeThumbnailViewModel}">
                 <views:YouTubeThumbnailView />
             </DataTemplate>
